@@ -1,0 +1,7 @@
+# Web Development & Micro-SaaS with AI — Final Exam (100 Marks)
+1. Explain how `workspaceId` enforces multi-tenant isolation in Google Sheets. (15 marks)
+2. Why does `api.js` use `Content-Type: text/plain;charset=utf-8` for Google Apps Script POST requests? (15 marks)
+3. Write the React condition that blocks Free-plan users from adding more than 5 clients. (15 marks)
+4. How does `ProtectedRoute.jsx` prevent a `team_member` from accessing `/billing`? (15 marks)
+5. Trace the full request lifecycle from clicking **AI Draft** in `ClientsCRM.jsx` to receiving a Gemini response. (20 marks)
+6. Trace what happens when **Mark Paid** is clicked in `Invoices.jsx` when an outbound webhook is configured. (20 marks)

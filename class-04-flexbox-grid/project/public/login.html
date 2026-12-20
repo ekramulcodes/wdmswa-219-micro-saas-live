@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — ClientFlow Pro</title>
+</head>
+<body>
+  <main>
+    <h1>Workspace Sign In</h1>
+    <form action="dashboard.html" method="get">
+      <label for="email">Work Email</label>
+      <input id="email" name="email" type="email" value="founder@agency.com" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" minlength="6" required>
+
+      <label for="role">Workspace Role</label>
+      <select id="role" name="role">
+        <option value="agency_owner">Agency Owner (Full Access)</option>
+        <option value="team_member">Team Member (CRM & Tasks Only)</option>
+        <option value="admin">Platform Super Admin</option>
+      </select>
+
+      <button type="submit">Access SaaS</button>
+    </form>
+  </main>
+</body>
+</html>

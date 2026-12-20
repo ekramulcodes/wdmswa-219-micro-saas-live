@@ -1,0 +1,466 @@
+# Line-by-Line Code Explanation: `class-15-useeffect-lifecycle`
+
+> This file was generated **without modifying any original project files** in this folder.
+
+**Total code/config files explained:** 13
+
+## File: `project/.gitignore`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `node_modules` | Configuration / ignore pattern: `node_modules`. |
+| 2 | `dist` | Configuration / ignore pattern: `dist`. |
+| 3 | `.env` | Configuration / ignore pattern: `.env`. |
+| 4 | `.DS_Store` | Configuration / ignore pattern: `.DS_Store`. |
+| 5 | `.vercel` | Configuration / ignore pattern: `.vercel`. |
+
+## File: `project/frontend/.env.example`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `VITE_GAS_WEB_APP_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec` | Environment variable `VITE_GAS_WEB_APP_URL` configuration entry. |
+
+## File: `project/frontend/index.html`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `<!doctype html>` | Declares this document as HTML5 so browsers render it in standards mode. |
+| 2 | `<html lang="en" data-theme="corporate">` | Root HTML element wrapping the entire page document and setting language/attributes. |
+| 3 | `  <head>` | Opens the `<head>` section containing metadata, page title, and linked assets. |
+| 4 | `    <meta charset="UTF-8" />` | Sets UTF-8 character encoding so all text and symbols render correctly. |
+| 5 | `    <meta name="viewport" content="width=device-width, initial-scale=1.0" />` | Makes the layout responsive on mobile and tablet screens. |
+| 6 | `    <title>ClientFlow Pro — AI-Powered Business & Client Management SaaS</title>` | Sets the browser tab title for this page. |
+| 7 | `    <meta name="description" content="Multi-user Micro-SaaS for freelancers and agencies to manage clients, leads, invoices, webhooks, and AI follow-ups." />` | Defines page metadata for browsers or search engines. |
+| 8 | `    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />` | Links an external resource (stylesheet, favicon, or font) to this page. |
+| 9 | `  </head>` | Closes the `<head>` section. |
+| 10 | `  <body>` | Opens the visible `<body>` content area of the page. |
+| 11 | `    <div id="root"></div>` | Generic container `<div>` used for layout/grouping/styling. |
+| 12 | `    <script type="module" src="/src/main.jsx"></script>` | Loads or executes JavaScript code for this page. |
+| 13 | `  </body>` | Closes the `<body>` section. |
+| 14 | `</html>` | Closes the root HTML element. |
+
+## File: `project/frontend/package.json`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `{` | JSON structural brace/bracket delimiting an object or array. |
+| 2 | `  "name": "clientflow-pro",` | JSON key `"name"` configured with value `"clientflow-pro"`. |
+| 3 | `  "private": true,` | JSON key `"private"` configured with value `true`. |
+| 4 | `  "version": "1.0.0",` | JSON key `"version"` configured with value `"1.0.0"`. |
+| 5 | `  "type": "module",` | JSON key `"type"` configured with value `"module"`. |
+| 6 | `  "scripts": {` | JSON key `"scripts"` configured with value `{`. |
+| 7 | `    "dev": "vite",` | JSON key `"dev"` configured with value `"vite"`. |
+| 8 | `    "build": "vite build"` | JSON key `"build"` configured with value `"vite build"`. |
+| 9 | `  },` | JSON structural brace/bracket delimiting an object or array. |
+| 10 | `  "dependencies": {` | JSON key `"dependencies"` configured with value `{`. |
+| 11 | `    "lucide-react": "^0.460.0",` | JSON key `"lucide-react"` configured with value `"^0.460.0"`. |
+| 12 | `    "react": "^19.0.0",` | JSON key `"react"` configured with value `"^19.0.0"`. |
+| 13 | `    "react-dom": "^19.0.0",` | JSON key `"react-dom"` configured with value `"^19.0.0"`. |
+| 14 | `    "react-hot-toast": "^2.4.1",` | JSON key `"react-hot-toast"` configured with value `"^2.4.1"`. |
+| 15 | `    "react-router-dom": "^7.0.0"` | JSON key `"react-router-dom"` configured with value `"^7.0.0"`. |
+| 16 | `  },` | JSON structural brace/bracket delimiting an object or array. |
+| 17 | `  "devDependencies": {` | JSON key `"devDependencies"` configured with value `{`. |
+| 18 | `    "@tailwindcss/vite": "^4.0.0",` | JSON key `"@tailwindcss/vite"` configured with value `"^4.0.0"`. |
+| 19 | `    "daisyui": "^5.0.0",` | JSON key `"daisyui"` configured with value `"^5.0.0"`. |
+| 20 | `    "tailwindcss": "^4.0.0",` | JSON key `"tailwindcss"` configured with value `"^4.0.0"`. |
+| 21 | `    "vite": "^6.0.0"` | JSON key `"vite"` configured with value `"^6.0.0"`. |
+| 22 | `  }` | JSON structural brace/bracket delimiting an object or array. |
+| 23 | `}` | JSON structural brace/bracket delimiting an object or array. |
+
+## File: `project/frontend/public/assets/images/favicon.svg`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1b5ef5"/><text x="32" y="43" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">CF</text></svg>` | Root `<svg>` element defining the vector graphic canvas and viewBox. |
+
+## File: `project/frontend/src/components/Navbar.jsx`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `import { Link } from "react-router-dom";` | Imports module/dependencies: `import { Link } from "react-router-dom";`. |
+| 2 | `import { useAuth } from "../context/AuthContext";` | Imports module/dependencies: `import { useAuth } from "../context/AuthContext";`. |
+| 3 | `` | Blank line for readability and visual separation. |
+| 4 | `export default function Navbar() {` | Exports this component/object as the module's default export. |
+| 5 | `  const { user, logout } = useAuth();` | Declares variable/constant `{`. |
+| 6 | `` | Blank line for readability and visual separation. |
+| 7 | `  return (` | Begins returning the JSX UI markup rendered by this React component. |
+| 8 | `    <nav className="navbar bg-base-100 shadow-sm px-6">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 9 | `      <div className="flex-1">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 10 | `        <Link to="/" className="text-xl font-bold text-primary">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 11 | `          ClientFlow Pro` | JavaScript/JSX statement executing application logic or passing props. |
+| 12 | `        </Link>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 13 | `      </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 14 | `      <div className="flex gap-4 items-center">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 15 | `        {user ? (` | JavaScript/JSX statement executing application logic or passing props. |
+| 16 | `          <>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 17 | `            <Link to="/dashboard" className="btn btn-ghost btn-sm">Dashboard</Link>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 18 | `            <Link to="/clients" className="btn btn-ghost btn-sm">CRM & AI</Link>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 19 | `            {(user.role === "admin" \|\| user.role === "agency_owner") && (` | JavaScript/JSX statement executing application logic or passing props. |
+| 20 | `              <>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 21 | `                <Link to="/invoices" className="btn btn-ghost btn-sm">Invoices</Link>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 22 | `                <Link to="/billing" className="btn btn-ghost btn-sm">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 23 | `                  Plan: <span className="badge badge-primary uppercase">{user.plan}</span>` | JavaScript/JSX statement executing application logic or passing props. |
+| 24 | `                </Link>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 25 | `              </>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 26 | `            )}` | JavaScript/JSX statement executing application logic or passing props. |
+| 27 | `            <button onClick={logout} className="btn btn-outline btn-error btn-sm">Logout</button>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 28 | `          </>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 29 | `        ) : (` | JavaScript/JSX statement executing application logic or passing props. |
+| 30 | `          <Link to="/login" className="btn btn-primary btn-sm">Sign In</Link>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 31 | `        )}` | JavaScript/JSX statement executing application logic or passing props. |
+| 32 | `      </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 33 | `    </nav>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 34 | `  );` | Closes the preceding block, object, array, or function call. |
+| 35 | `}` | Closes the preceding block, object, array, or function call. |
+
+## File: `project/frontend/src/index.css`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `@import "tailwindcss";` | CSS `@import` rule loading an external stylesheet or Tailwind. |
+| 2 | `@plugin "daisyui";` | CSS rule or selector definition. |
+
+## File: `project/frontend/src/main.jsx`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `import ReactDOM from "react-dom/client";` | Imports module/dependencies: `import ReactDOM from "react-dom/client";`. |
+| 2 | `import { BrowserRouter } from "react-router-dom";` | Imports module/dependencies: `import { BrowserRouter } from "react-router-dom";`. |
+| 3 | `import { Toaster } from "react-hot-toast";` | Imports module/dependencies: `import { Toaster } from "react-hot-toast";`. |
+| 4 | `import App from "./App";` | Imports module/dependencies: `import App from "./App";`. |
+| 5 | `import { AuthProvider } from "./context/AuthContext";` | Imports module/dependencies: `import { AuthProvider } from "./context/AuthContext";`. |
+| 6 | `import "./index.css";` | Imports module/dependencies: `import "./index.css";`. |
+| 7 | `` | Blank line for readability and visual separation. |
+| 8 | `ReactDOM.createRoot(document.getElementById("root")).render(` | JavaScript/JSX statement executing application logic or passing props. |
+| 9 | `  <BrowserRouter>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 10 | `    <AuthProvider>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 11 | `      <Toaster position="top-right" />` | JSX element describing part of the UI structure and Tailwind styling. |
+| 12 | `      <App />` | JSX element describing part of the UI structure and Tailwind styling. |
+| 13 | `    </AuthProvider>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 14 | `  </BrowserRouter>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 15 | `);` | Closes the preceding block, object, array, or function call. |
+
+## File: `project/frontend/src/pages/ClientsCRM.jsx`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `import { useEffect, useState } from "react";` | Imports module/dependencies: `import { useEffect, useState } from "react";`. |
+| 2 | `import toast from "react-hot-toast";` | Imports module/dependencies: `import toast from "react-hot-toast";`. |
+| 3 | `import { useAuth } from "../context/AuthContext";` | Imports module/dependencies: `import { useAuth } from "../context/AuthContext";`. |
+| 4 | `import { apiRequest } from "../services/api";` | Imports module/dependencies: `import { apiRequest } from "../services/api";`. |
+| 5 | `` | Blank line for readability and visual separation. |
+| 6 | `export default function ClientsCRM() {` | Exports this component/object as the module's default export. |
+| 7 | `  const { user } = useAuth();` | Declares variable/constant `{`. |
+| 8 | `  const [clients, setClients] = useState([]);` | Declares a React state variable and its setter function using `useState`. |
+| 9 | `  const [search, setSearch] = useState("");` | Declares a React state variable and its setter function using `useState`. |
+| 10 | `  const [form, setForm] = useState({ name: "", email: "", status: "Lead", notes: "" });` | Declares a React state variable and its setter function using `useState`. |
+| 11 | `  const [aiDraft, setAiDraft] = useState("");` | Declares a React state variable and its setter function using `useState`. |
+| 12 | `  const [generating, setGenerating] = useState(false);` | Declares a React state variable and its setter function using `useState`. |
+| 13 | `` | Blank line for readability and visual separation. |
+| 14 | `  const loadClients = async () => {` | Declares variable/constant `loadClients`. |
+| 15 | `    const res = await apiRequest("GET_CLIENTS", { workspaceId: user.workspaceId }, user.token);` | Declares variable/constant `res`. |
+| 16 | `    setClients(res.clients);` | JavaScript/JSX statement executing application logic or passing props. |
+| 17 | `  };` | Closes the preceding block, object, array, or function call. |
+| 18 | `` | Blank line for readability and visual separation. |
+| 19 | `  useEffect(() => {` | Runs a React side-effect (e.g., data fetching or syncing) on mount/dependency change. |
+| 20 | `    loadClients();` | JavaScript/JSX statement executing application logic or passing props. |
+| 21 | `  }, []);` | JavaScript/JSX statement executing application logic or passing props. |
+| 22 | `` | Blank line for readability and visual separation. |
+| 23 | `  const handleAddClient = async (e) => {` | Declares variable/constant `handleAddClient`. |
+| 24 | `    e.preventDefault();` | JavaScript/JSX statement executing application logic or passing props. |
+| 25 | `    if (user.plan === "free" && clients.length >= 5) {` | Conditional `if` branch checking a runtime condition. |
+| 26 | `      return toast.error("Free plan limit reached (5 clients). Upgrade to Pro!");` | Returns a value from the current function. |
+| 27 | `    }` | Closes the preceding block, object, array, or function call. |
+| 28 | `    try {` | Starts a `try` block to safely execute code that might throw an error. |
+| 29 | `      await apiRequest("ADD_CLIENT", { ...form, workspaceId: user.workspaceId }, user.token);` | JavaScript/JSX statement executing application logic or passing props. |
+| 30 | `      toast.success("Client added & webhook triggered!");` | JavaScript/JSX statement executing application logic or passing props. |
+| 31 | `      setForm({ name: "", email: "", status: "Lead", notes: "" });` | JavaScript/JSX statement executing application logic or passing props. |
+| 32 | `      loadClients();` | JavaScript/JSX statement executing application logic or passing props. |
+| 33 | `    } catch (err) {` | Catches and handles any error thrown in the `try` block. |
+| 34 | `      toast.error(err.message);` | JavaScript/JSX statement executing application logic or passing props. |
+| 35 | `    }` | Closes the preceding block, object, array, or function call. |
+| 36 | `  };` | Closes the preceding block, object, array, or function call. |
+| 37 | `` | Blank line for readability and visual separation. |
+| 38 | `  const handleGenerateAI = async (client) => {` | Declares variable/constant `handleGenerateAI`. |
+| 39 | `    if (user.plan === "free") {` | Conditional `if` branch checking a runtime condition. |
+| 40 | `      return toast.error("AI Assistant requires Pro or Business plan.");` | Returns a value from the current function. |
+| 41 | `    }` | Closes the preceding block, object, array, or function call. |
+| 42 | `    setGenerating(true);` | JavaScript/JSX statement executing application logic or passing props. |
+| 43 | `    try {` | Starts a `try` block to safely execute code that might throw an error. |
+| 44 | `      const res = await apiRequest("AI_FOLLOWUP", { client }, user.token);` | Declares variable/constant `res`. |
+| 45 | `      setAiDraft(res.reply);` | JavaScript/JSX statement executing application logic or passing props. |
+| 46 | `      toast.success("AI reply drafted!");` | JavaScript/JSX statement executing application logic or passing props. |
+| 47 | `    } catch (err) {` | Catches and handles any error thrown in the `try` block. |
+| 48 | `      toast.error(err.message);` | JavaScript/JSX statement executing application logic or passing props. |
+| 49 | `    } finally {` | JavaScript/JSX statement executing application logic or passing props. |
+| 50 | `      setGenerating(false);` | JavaScript/JSX statement executing application logic or passing props. |
+| 51 | `    }` | Closes the preceding block, object, array, or function call. |
+| 52 | `  };` | Closes the preceding block, object, array, or function call. |
+| 53 | `` | Blank line for readability and visual separation. |
+| 54 | `  const filtered = clients.filter((c) =>` | Declares variable/constant `filtered`. |
+| 55 | `    c.name.toLowerCase().includes(search.toLowerCase()) \|\|` | JavaScript/JSX statement executing application logic or passing props. |
+| 56 | `    c.status.toLowerCase().includes(search.toLowerCase())` | JavaScript/JSX statement executing application logic or passing props. |
+| 57 | `  );` | Closes the preceding block, object, array, or function call. |
+| 58 | `` | Blank line for readability and visual separation. |
+| 59 | `  return (` | Begins returning the JSX UI markup rendered by this React component. |
+| 60 | `    <div className="max-w-6xl mx-auto p-6 grid lg:grid-cols-3 gap-6">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 61 | `      <div className="card bg-base-100 shadow p-6 h-fit">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 62 | `        <h2 className="text-xl font-bold mb-4">Add New Lead / Client</h2>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 63 | `        <form onSubmit={handleAddClient} className="space-y-3">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 64 | `          <input` | JSX element describing part of the UI structure and Tailwind styling. |
+| 65 | `            className="input input-bordered w-full"` | JavaScript/JSX statement executing application logic or passing props. |
+| 66 | `            placeholder="Client / Company Name"` | JavaScript/JSX statement executing application logic or passing props. |
+| 67 | `            value={form.name}` | JavaScript/JSX statement executing application logic or passing props. |
+| 68 | `            onChange={(e) => setForm({ ...form, name: e.target.value })}` | JavaScript/JSX statement executing application logic or passing props. |
+| 69 | `            required` | JavaScript/JSX statement executing application logic or passing props. |
+| 70 | `          />` | JavaScript/JSX statement executing application logic or passing props. |
+| 71 | `          <input` | JSX element describing part of the UI structure and Tailwind styling. |
+| 72 | `            className="input input-bordered w-full"` | JavaScript/JSX statement executing application logic or passing props. |
+| 73 | `            placeholder="Email Address"` | JavaScript/JSX statement executing application logic or passing props. |
+| 74 | `            value={form.email}` | JavaScript/JSX statement executing application logic or passing props. |
+| 75 | `            onChange={(e) => setForm({ ...form, email: e.target.value })}` | JavaScript/JSX statement executing application logic or passing props. |
+| 76 | `            required` | JavaScript/JSX statement executing application logic or passing props. |
+| 77 | `          />` | JavaScript/JSX statement executing application logic or passing props. |
+| 78 | `          <select` | JSX element describing part of the UI structure and Tailwind styling. |
+| 79 | `            className="select select-bordered w-full"` | JavaScript/JSX statement executing application logic or passing props. |
+| 80 | `            value={form.status}` | JavaScript/JSX statement executing application logic or passing props. |
+| 81 | `            onChange={(e) => setForm({ ...form, status: e.target.value })}` | JavaScript/JSX statement executing application logic or passing props. |
+| 82 | `          >` | JavaScript/JSX statement executing application logic or passing props. |
+| 83 | `            <option value="Lead">Lead</option>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 84 | `            <option value="Proposal Sent">Proposal Sent</option>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 85 | `            <option value="Active Client">Active Client</option>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 86 | `          </select>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 87 | `          <textarea` | JSX element describing part of the UI structure and Tailwind styling. |
+| 88 | `            className="textarea textarea-bordered w-full"` | JavaScript/JSX statement executing application logic or passing props. |
+| 89 | `            placeholder="Project requirements or inquiry notes..."` | JavaScript/JSX statement executing application logic or passing props. |
+| 90 | `            value={form.notes}` | JavaScript/JSX statement executing application logic or passing props. |
+| 91 | `            onChange={(e) => setForm({ ...form, notes: e.target.value })}` | JavaScript/JSX statement executing application logic or passing props. |
+| 92 | `          />` | JavaScript/JSX statement executing application logic or passing props. |
+| 93 | `          <button className="btn btn-primary w-full">Save Client</button>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 94 | `        </form>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 95 | `      </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 96 | `` | Blank line for readability and visual separation. |
+| 97 | `      <div className="lg:col-span-2 space-y-6">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 98 | `        <input` | JSX element describing part of the UI structure and Tailwind styling. |
+| 99 | `          className="input input-bordered w-full bg-base-100"` | JavaScript/JSX statement executing application logic or passing props. |
+| 100 | `          placeholder="Search clients by name or pipeline status..."` | JavaScript/JSX statement executing application logic or passing props. |
+| 101 | `          value={search}` | JavaScript/JSX statement executing application logic or passing props. |
+| 102 | `          onChange={(e) => setSearch(e.target.value)}` | JavaScript/JSX statement executing application logic or passing props. |
+| 103 | `        />` | JavaScript/JSX statement executing application logic or passing props. |
+| 104 | `` | Blank line for readability and visual separation. |
+| 105 | `        {aiDraft && (` | JavaScript/JSX statement executing application logic or passing props. |
+| 106 | `          <div className="alert bg-base-100 border-primary shadow">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 107 | `            <div className="w-full">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 108 | `              <div className="flex justify-between items-center mb-2">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 109 | `                <span className="font-bold text-primary">AI Suggested Follow-Up</span>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 110 | `                <button className="btn btn-xs" onClick={() => navigator.clipboard.writeText(aiDraft)}>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 111 | `                  Copy` | JavaScript/JSX statement executing application logic or passing props. |
+| 112 | `                </button>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 113 | `              </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 114 | `              <p className="whitespace-pre-line text-sm">{aiDraft}</p>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 115 | `            </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 116 | `          </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 117 | `        )}` | JavaScript/JSX statement executing application logic or passing props. |
+| 118 | `` | Blank line for readability and visual separation. |
+| 119 | `        <div className="overflow-x-auto bg-base-100 rounded-box shadow">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 120 | `          <table className="table">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 121 | `            <thead>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 122 | `              <tr>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 123 | `                <th>Client</th>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 124 | `                <th>Status</th>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 125 | `                <th>Notes</th>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 126 | `                <th>Actions</th>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 127 | `              </tr>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 128 | `            </thead>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 129 | `            <tbody>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 130 | `              {filtered.map((client) => (` | JavaScript/JSX statement executing application logic or passing props. |
+| 131 | `                <tr key={client.id}>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 132 | `                  <td>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 133 | `                    <div className="font-bold">{client.name}</div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 134 | `                    <div className="text-xs opacity-60">{client.email}</div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 135 | `                  </td>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 136 | `                  <td><span className="badge badge-outline">{client.status}</span></td>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 137 | `                  <td className="max-w-xs truncate">{client.notes}</td>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 138 | `                  <td>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 139 | `                    <button` | JSX element describing part of the UI structure and Tailwind styling. |
+| 140 | `                      disabled={generating}` | JavaScript/JSX statement executing application logic or passing props. |
+| 141 | `                      onClick={() => handleGenerateAI(client)}` | JavaScript/JSX statement executing application logic or passing props. |
+| 142 | `                      className="btn btn-xs btn-secondary"` | JavaScript/JSX statement executing application logic or passing props. |
+| 143 | `                    >` | JavaScript/JSX statement executing application logic or passing props. |
+| 144 | `                      {generating ? "Thinking..." : "AI Draft"}` | JavaScript/JSX statement executing application logic or passing props. |
+| 145 | `                    </button>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 146 | `                  </td>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 147 | `                </tr>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 148 | `              ))}` | JavaScript/JSX statement executing application logic or passing props. |
+| 149 | `            </tbody>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 150 | `          </table>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 151 | `        </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 152 | `      </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 153 | `    </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 154 | `  );` | Closes the preceding block, object, array, or function call. |
+| 155 | `}` | Closes the preceding block, object, array, or function call. |
+
+## File: `project/frontend/src/pages/Dashboard.jsx`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `import { useEffect, useState } from "react";` | Imports module/dependencies: `import { useEffect, useState } from "react";`. |
+| 2 | `import { useAuth } from "../context/AuthContext";` | Imports module/dependencies: `import { useAuth } from "../context/AuthContext";`. |
+| 3 | `import { apiRequest } from "../services/api";` | Imports module/dependencies: `import { apiRequest } from "../services/api";`. |
+| 4 | `` | Blank line for readability and visual separation. |
+| 5 | `export default function Dashboard() {` | Exports this component/object as the module's default export. |
+| 6 | `  const { user } = useAuth();` | Declares variable/constant `{`. |
+| 7 | `  const [stats, setStats] = useState({ totalClients: 0, activeLeads: 0, revenue: 0 });` | Declares a React state variable and its setter function using `useState`. |
+| 8 | `` | Blank line for readability and visual separation. |
+| 9 | `  useEffect(() => {` | Runs a React side-effect (e.g., data fetching or syncing) on mount/dependency change. |
+| 10 | `    apiRequest("GET_STATS", { workspaceId: user.workspaceId }, user.token)` | JavaScript/JSX statement executing application logic or passing props. |
+| 11 | `      .then((res) => setStats(res.stats))` | JavaScript/JSX statement executing application logic or passing props. |
+| 12 | `      .catch(() => {});` | JavaScript/JSX statement executing application logic or passing props. |
+| 13 | `  }, [user]);` | JavaScript/JSX statement executing application logic or passing props. |
+| 14 | `` | Blank line for readability and visual separation. |
+| 15 | `  return (` | Begins returning the JSX UI markup rendered by this React component. |
+| 16 | `    <div className="max-w-6xl mx-auto p-6">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 17 | `      <div className="flex justify-between items-center mb-8">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 18 | `        <div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 19 | `          <h1 className="text-3xl font-bold">Welcome, {user.name}</h1>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 20 | `          <p className="opacity-70">Role: {user.role} \| Workspace: {user.workspaceId}</p>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 21 | `        </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 22 | `      </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 23 | `` | Blank line for readability and visual separation. |
+| 24 | `      <div className="grid md:grid-cols-3 gap-6">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 25 | `        <div className="stat bg-base-100 rounded-box shadow">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 26 | `          <div className="stat-title">Total Clients</div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 27 | `          <div className="stat-value text-primary">{stats.totalClients}</div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 28 | `        </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 29 | `        <div className="stat bg-base-100 rounded-box shadow">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 30 | `          <div className="stat-title">Open Leads</div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 31 | `          <div className="stat-value text-secondary">{stats.activeLeads}</div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 32 | `        </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 33 | `        <div className="stat bg-base-100 rounded-box shadow">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 34 | `          <div className="stat-title">Paid Revenue</div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 35 | `          <div className="stat-value text-success">${stats.revenue}</div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 36 | `        </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 37 | `      </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 38 | `    </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 39 | `  );` | Closes the preceding block, object, array, or function call. |
+| 40 | `}` | Closes the preceding block, object, array, or function call. |
+
+## File: `project/frontend/src/pages/LandingPage.jsx`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `import { Link } from "react-router-dom";` | Imports module/dependencies: `import { Link } from "react-router-dom";`. |
+| 2 | `` | Blank line for readability and visual separation. |
+| 3 | `export default function LandingPage() {` | Exports this component/object as the module's default export. |
+| 4 | `  const plans = [` | Declares variable/constant `plans`. |
+| 5 | `    { name: "Free", price: "$0", limit: "Up to 5 Clients • Basic CRM", features: ["Client Directory", "1 Workspace", "Manual Follow-ups"] },` | JavaScript/JSX statement executing application logic or passing props. |
+| 6 | `    { name: "Pro", price: "$19/mo", limit: "Unlimited Clients • AI Replies", features: ["Gemini AI Lead Replies", "Automated Invoices", "Webhook Triggers"] },` | JavaScript/JSX statement executing application logic or passing props. |
+| 7 | `    { name: "Business", price: "$49/mo", limit: "Multi-User Team • Admin Controls", features: ["Unlimited Team Roles", "Custom Webhooks", "Priority Analytics"] }` | JavaScript/JSX statement executing application logic or passing props. |
+| 8 | `  ];` | Closes the preceding block, object, array, or function call. |
+| 9 | `` | Blank line for readability and visual separation. |
+| 10 | `  return (` | Begins returning the JSX UI markup rendered by this React component. |
+| 11 | `    <div className="max-w-6xl mx-auto px-6 py-16">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 12 | `      <section className="text-center max-w-3xl mx-auto mb-16">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 13 | `        <span className="badge badge-secondary mb-3">AI-Powered Agency & Freelancer OS</span>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 14 | `        <h1 className="text-5xl font-extrabold mb-4">Close Leads Faster & Automate Client Operations</h1>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 15 | `        <p className="text-lg opacity-80 mb-8">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 16 | `          Manage leads, projects, invoices, webhooks, and AI follow-ups from one unified workspace.` | JavaScript/JSX statement executing application logic or passing props. |
+| 17 | `        </p>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 18 | `        <Link to="/login" className="btn btn-primary btn-lg">Launch Workspace</Link>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 19 | `      </section>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 20 | `` | Blank line for readability and visual separation. |
+| 21 | `      <section className="grid md:grid-cols-3 gap-6">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 22 | `        {plans.map((p) => (` | JavaScript/JSX statement executing application logic or passing props. |
+| 23 | `          <div key={p.name} className="card bg-base-100 shadow-md border border-base-300">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 24 | `            <div className="card-body">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 25 | `              <h2 className="card-title text-2xl">{p.name}</h2>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 26 | `              <p className="text-3xl font-bold text-primary my-2">{p.price}</p>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 27 | `              <p className="text-sm opacity-70 mb-4">{p.limit}</p>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 28 | `              <ul className="space-y-2 mb-6">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 29 | `                {p.features.map((f) => <li key={f}>✓ {f}</li>)}` | JavaScript/JSX statement executing application logic or passing props. |
+| 30 | `              </ul>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 31 | `              <Link to="/login" className="btn btn-outline btn-primary w-full">Choose {p.name}</Link>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 32 | `            </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 33 | `          </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 34 | `        ))}` | JavaScript/JSX statement executing application logic or passing props. |
+| 35 | `      </section>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 36 | `    </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 37 | `  );` | Closes the preceding block, object, array, or function call. |
+| 38 | `}` | Closes the preceding block, object, array, or function call. |
+
+## File: `project/frontend/src/pages/Login.jsx`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `import { useState } from "react";` | Imports module/dependencies: `import { useState } from "react";`. |
+| 2 | `import { useNavigate } from "react-router-dom";` | Imports module/dependencies: `import { useNavigate } from "react-router-dom";`. |
+| 3 | `import toast from "react-hot-toast";` | Imports module/dependencies: `import toast from "react-hot-toast";`. |
+| 4 | `import { useAuth } from "../context/AuthContext";` | Imports module/dependencies: `import { useAuth } from "../context/AuthContext";`. |
+| 5 | `import { apiRequest } from "../services/api";` | Imports module/dependencies: `import { apiRequest } from "../services/api";`. |
+| 6 | `` | Blank line for readability and visual separation. |
+| 7 | `export default function Login() {` | Exports this component/object as the module's default export. |
+| 8 | `  const [email, setEmail] = useState("founder@agency.com");` | Declares a React state variable and its setter function using `useState`. |
+| 9 | `  const [password, setPassword] = useState("123456");` | Declares a React state variable and its setter function using `useState`. |
+| 10 | `  const [role, setRole] = useState("agency_owner");` | Declares a React state variable and its setter function using `useState`. |
+| 11 | `  const { login } = useAuth();` | Declares variable/constant `{`. |
+| 12 | `  const navigate = useNavigate();` | Declares variable/constant `navigate`. |
+| 13 | `` | Blank line for readability and visual separation. |
+| 14 | `  const handleSubmit = async (e) => {` | Declares variable/constant `handleSubmit`. |
+| 15 | `    e.preventDefault();` | JavaScript/JSX statement executing application logic or passing props. |
+| 16 | `    try {` | Starts a `try` block to safely execute code that might throw an error. |
+| 17 | `      const res = await apiRequest("LOGIN", { email, password, role });` | Declares variable/constant `res`. |
+| 18 | `      login(res.user);` | JavaScript/JSX statement executing application logic or passing props. |
+| 19 | `      toast.success(\`Logged in as ${res.user.role}\`);` | JavaScript/JSX statement executing application logic or passing props. |
+| 20 | `      navigate("/dashboard");` | JavaScript/JSX statement executing application logic or passing props. |
+| 21 | `    } catch (err) {` | Catches and handles any error thrown in the `try` block. |
+| 22 | `      toast.error(err.message);` | JavaScript/JSX statement executing application logic or passing props. |
+| 23 | `    }` | Closes the preceding block, object, array, or function call. |
+| 24 | `  };` | Closes the preceding block, object, array, or function call. |
+| 25 | `` | Blank line for readability and visual separation. |
+| 26 | `  return (` | Begins returning the JSX UI markup rendered by this React component. |
+| 27 | `    <div className="max-w-md mx-auto mt-16 card bg-base-100 shadow-lg p-8">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 28 | `      <h2 className="text-2xl font-bold mb-6">Workspace Sign In</h2>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 29 | `      <form onSubmit={handleSubmit} className="space-y-4">` | JSX element describing part of the UI structure and Tailwind styling. |
+| 30 | `        <input` | JSX element describing part of the UI structure and Tailwind styling. |
+| 31 | `          type="email"` | JavaScript/JSX statement executing application logic or passing props. |
+| 32 | `          className="input input-bordered w-full"` | JavaScript/JSX statement executing application logic or passing props. |
+| 33 | `          value={email}` | JavaScript/JSX statement executing application logic or passing props. |
+| 34 | `          onChange={(e) => setEmail(e.target.value)}` | JavaScript/JSX statement executing application logic or passing props. |
+| 35 | `          placeholder="Work Email"` | JavaScript/JSX statement executing application logic or passing props. |
+| 36 | `          required` | JavaScript/JSX statement executing application logic or passing props. |
+| 37 | `        />` | JavaScript/JSX statement executing application logic or passing props. |
+| 38 | `        <input` | JSX element describing part of the UI structure and Tailwind styling. |
+| 39 | `          type="password"` | JavaScript/JSX statement executing application logic or passing props. |
+| 40 | `          className="input input-bordered w-full"` | JavaScript/JSX statement executing application logic or passing props. |
+| 41 | `          value={password}` | JavaScript/JSX statement executing application logic or passing props. |
+| 42 | `          onChange={(e) => setPassword(e.target.value)}` | JavaScript/JSX statement executing application logic or passing props. |
+| 43 | `          placeholder="Password"` | JavaScript/JSX statement executing application logic or passing props. |
+| 44 | `          required` | JavaScript/JSX statement executing application logic or passing props. |
+| 45 | `        />` | JavaScript/JSX statement executing application logic or passing props. |
+| 46 | `        <select` | JSX element describing part of the UI structure and Tailwind styling. |
+| 47 | `          className="select select-bordered w-full"` | JavaScript/JSX statement executing application logic or passing props. |
+| 48 | `          value={role}` | JavaScript/JSX statement executing application logic or passing props. |
+| 49 | `          onChange={(e) => setRole(e.target.value)}` | JavaScript/JSX statement executing application logic or passing props. |
+| 50 | `        >` | JavaScript/JSX statement executing application logic or passing props. |
+| 51 | `          <option value="agency_owner">Agency Owner (Full Access)</option>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 52 | `          <option value="team_member">Team Member (CRM & Tasks Only)</option>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 53 | `          <option value="admin">Platform Super Admin</option>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 54 | `        </select>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 55 | `        <button type="submit" className="btn btn-primary w-full">Access SaaS</button>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 56 | `      </form>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 57 | `    </div>` | JSX element describing part of the UI structure and Tailwind styling. |
+| 58 | `  );` | Closes the preceding block, object, array, or function call. |
+| 59 | `}` | Closes the preceding block, object, array, or function call. |
+
+## File: `project/frontend/vite.config.js`
+
+| Line | Code | Explanation |
+|---:|---|---|
+| 1 | `import { defineConfig } from "vite";` | Imports module/dependencies: `import { defineConfig } from "vite";`. |
+| 2 | `import react from "@vitejs/plugin-react";` | Imports module/dependencies: `import react from "@vitejs/plugin-react";`. |
+| 3 | `import tailwindcss from "@tailwindcss/vite";` | Imports module/dependencies: `import tailwindcss from "@tailwindcss/vite";`. |
+| 4 | `` | Blank line for readability and visual separation. |
+| 5 | `export default defineConfig({` | Exports this component/object as the module's default export. |
+| 6 | `  plugins: [react(), tailwindcss()],` | JavaScript/JSX statement executing application logic or passing props. |
+| 7 | `});` | Closes the preceding block, object, array, or function call. |
+
